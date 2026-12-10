@@ -1,0 +1,15 @@
+.product-link {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.edit-link {
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.delete-link {
+  margin-left: 10px;
+  cursor: pointer;
+  color: red;
+}

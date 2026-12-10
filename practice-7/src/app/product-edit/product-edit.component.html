@@ -1,0 +1,17 @@
+@if (isEdit()) {
+<h2>Редагувати продукт</h2>
+} @else {
+<h2>Додати продукт</h2>
+}
+<form #f="ngForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label>Назва:</label>
+    <input [(ngModel)]="product().name" name="name" required />
+  </div>
+  <div>
+    <label>Ціна:</label>
+    <input type="number" [(ngModel)]="product().price" name="price" required />
+  </div>
+  <button type="submit">Зберегти</button>
+  <button type="button" (click)="onCancel()">Скасувати</button>
+</form>

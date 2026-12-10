@@ -1,0 +1,52 @@
+ <p> product-list.component.ts </p>
+
+<h2>Список продуктів</h2>
+<button [routerLink]="['/product', 'new']">Додати продукт</button>
+<ul>
+  @for (product of products(); track product.id) {
+  <li>
+<a [routerLink]="['/product', product.id]" class="product-link">Переглянути {{ product.name }}</a>
+    
+
+    <a [routerLink]="['/products', product.id, 'edit']" class="edit-link">Редагувати</a>
+
+    
+    <!-- <a href="#" (click)="onDelete(product.id); $event.preventDefault();" class="delete-link">Видалити</a> -->
+
+    <a href="#" (click)="askDelete(product); $event.preventDefault();" class="delete-link">
+  Видалити
+</a>
+
+
+
+  </li>
+ }  
+ 
+ 
+</ul>
+ @if (productToDelete(); as target) {
+  <app-confirm-delete-modal
+    [message]="'Ви дійсно хочете видалити продукт «' + target.name + '» (ID: ' + target.id + ')?'"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
+}
+
+
+
+<!-- 2варіант
+<h1>Список продуктів</h1>
+<a [routerLink]="['/product/new']">Додати продукт</a>
+
+@for (product of products(); track product.id) {
+  <div class="product-item">
+    <a [routerLink]="['/product', product.id]" class="product-link">
+      Переглянути {{ product.name }}
+    </a>
+    <span> — {{ product.price }}</span>
+    <a [routerLink]="['/products', product.id, 'edit']" class="edit-link">Редагувати</a>
+    <button type="button" (click)="onDelete(product.id)" class="delete-link">Видалити</button>
+  </div>
+} @empty {
+  <p>Товарів поки немає або вони ще завантажуються.</p> 
+}-->

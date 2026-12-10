@@ -1,0 +1,13 @@
+
+<h2>ДЕТАЛІ ТОВАРУ (ProductDetailComponent)</h2>
+
+
+@if (product()) {
+<h2>Деталі продукту</h2>
+<div><b>Назва:</b> {{ product()!.name }}</div>
+<div><b>Ціна:</b> {{ product()!.price }}</div>
+<button (click)="onBack()">Назад</button>
+<button (click)="onEdit()">Редагувати</button>
+} @else {
+<div>Продукт не знайдено</div>
+}
