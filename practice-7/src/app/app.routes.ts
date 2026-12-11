@@ -127,10 +127,34 @@
 // ];
 
 
+// import { Routes } from '@angular/router';
+// import { ProductListComponent } from './product-list/product-list.component';
+// import { ProductDetailComponent } from './product-detail/product-detail.component';
+// import { ProductEditComponent } from './product-edit/product-edit.component';
+// import { unsavedChangesGuard } from './guards/unsaved-changes.guard';
+
+// export const routes: Routes = [
+//   { path: '', redirectTo: 'products', pathMatch: 'full' },
+//   { path: 'products', component: ProductListComponent },
+//   {
+//     path: 'product/new',
+//     component: ProductEditComponent,
+//     canDeactivate: [unsavedChangesGuard],
+//   },
+//   { path: 'product/:id', component: ProductDetailComponent },
+//   {
+//     path: 'products/:id/edit',
+//     component: ProductEditComponent,
+//     canDeactivate: [unsavedChangesGuard],
+//   },
+//   { path: '**', redirectTo: 'products' },
+// ];
+
 import { Routes } from '@angular/router';
 import { ProductListComponent } from './product-list/product-list.component';
 import { ProductDetailComponent } from './product-detail/product-detail.component';
 import { ProductEditComponent } from './product-edit/product-edit.component';
+import { productResolver } from './resolvers/product.resolver';
 import { unsavedChangesGuard } from './guards/unsaved-changes.guard';
 
 export const routes: Routes = [
@@ -141,10 +165,15 @@ export const routes: Routes = [
     component: ProductEditComponent,
     canDeactivate: [unsavedChangesGuard],
   },
-  { path: 'product/:id', component: ProductDetailComponent },
+  {
+    path: 'product/:id',
+    component: ProductDetailComponent,
+    resolve: { product: productResolver },
+  },
   {
     path: 'products/:id/edit',
     component: ProductEditComponent,
+    resolve: { product: productResolver },
     canDeactivate: [unsavedChangesGuard],
   },
   { path: '**', redirectTo: 'products' },
