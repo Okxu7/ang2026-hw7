@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Product } from './product.model';
-import { Observable } from 'rxjs';
-import { catchError, of } from 'rxjs';
+import { Observable, catchError, map, of } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class ProductService {
@@ -34,9 +33,20 @@ getProducts(): Observable<Product[]> {
   }
 
 
-  getProduct(id: number): Observable<Product> {
-    return this.http.get<Product>(`${this.apiUrl}/${id}`);
-  }
+  // getProduct(id: number): Observable<Product> {
+  //   return this.http.get<Product>(`${this.apiUrl}/${id}`);
+  // }
+
+getProduct(id: number | string): Observable<Product> {
+  return this.http.get<Product>(`${this.apiUrl}/${id}`).pipe(
+    catchError(() =>
+      this.http.get<Product[]>(this.mockUrl).pipe(
+        map((products) => products.find((p) => String(p.id) === String(id)) ?? products[0]),
+        catchError(() => of({ id: Number(id) || 1, name: 'Демо-товар', price: 500 } as Product))
+      )
+    )
+  );
+}
 
   addProduct(product: Product): Observable<Product> {
     return this.http.post<Product>(this.apiUrl, product);
