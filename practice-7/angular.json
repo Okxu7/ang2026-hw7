@@ -81,10 +81,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "practice-6:build:production"
+              "buildTarget": "practice-7:build:production"
             },
             "development": {
-              "buildTarget": "practice-6:build:development"
+              "buildTarget": "practice-7:build:development"
             }
           },
           "defaultConfiguration": "development"
