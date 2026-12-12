@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "practice-6": {
+    "practice-7": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:class": {
@@ -110,6 +110,9 @@
               "src/styles.css"
             ]
           }
+        },
+        "deploy": {
+          "builder": "angular-cli-ghpages:deploy"
         }
       }
     }
