@@ -38,10 +38,6 @@ jobs:
         working-directory: practice-7
         run: npx ng build --base-href=/ang2026-hw7/
 
-      - name: Check dist output
-        working-directory: practice-7
-        run: ls -la dist && find dist -maxdepth 3 -name "index.html"
-
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
