@@ -35,22 +35,45 @@ private readonly storageKey = 'practice7_products_cache';
   // }
 
 
+// getProducts(): Observable<Product[]> {
+//     return this.http.get<Product[]>(this.apiUrl).pipe(
+//       catchError((error) => {
+//         console.warn('API недоступне, завантажуємо тестові дані:', error);
+//         return this.http.get<Product[]>(this.mockUrl).pipe(
+//           catchError(() =>
+//             of([
+//               { id: 1, name: 'Демо-товар 1', price: 500 },
+//               { id: 2, name: 'Демо-товар 2', price: 900 },
+//             ])
+//           )
+//         );
+//       })
+//     );
+//   }
+
+
+
 getProducts(): Observable<Product[]> {
-    return this.http.get<Product[]>(this.apiUrl).pipe(
-      catchError((error) => {
-        console.warn('API недоступне, завантажуємо тестові дані:', error);
-        return this.http.get<Product[]>(this.mockUrl).pipe(
-          catchError(() =>
-            of([
-              { id: 1, name: 'Демо-товар 1', price: 500 },
-              { id: 2, name: 'Демо-товар 2', price: 900 },
-            ])
-          )
-        );
-      })
-    );
+  const cached = this.readStorage();
+  if (cached && cached.length > 0) {
+    return of(cached);
   }
 
+  return this.http.get<Product[]>(this.apiUrl).pipe(
+    catchError((error) => {
+      console.warn('API недоступне, завантажуємо тестові дані:', error);
+      return this.http.get<Product[]>(this.mockUrl).pipe(
+        catchError(() =>
+          of([
+            { id: 1, name: 'Демо-товар 1', price: 500 },
+            { id: 2, name: 'Демо-товар 2', price: 900 },
+          ])
+        )
+      );
+    }),
+    tap((items) => this.writeStorage(items))
+  );
+}
 
   // getProduct(id: number): Observable<Product> {
   //   return this.http.get<Product>(`${this.apiUrl}/${id}`);
