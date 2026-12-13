@@ -51,3 +51,8 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Build
+        run: |
+          npm run build -- --configuration production --base-href /ang2026-hw7/
+          cp dist/practice-7/browser/index.html dist/practice-7/browser/404.html
