@@ -79,7 +79,26 @@ getProducts(): Observable<Product[]> {
   //   return this.http.get<Product>(`${this.apiUrl}/${id}`);
   // }
 
+// getProduct(id: number | string): Observable<Product> {
+//   return this.http.get<Product>(`${this.apiUrl}/${id}`).pipe(
+//     catchError(() =>
+//       this.http.get<Product[]>(this.mockUrl).pipe(
+//         map((products) => products.find((p) => String(p.id) === String(id)) ?? products[0]),
+//         catchError(() => of({ id: Number(id) || 1, name: 'Демо-товар', price: 500 } as Product))
+//       )
+//     )
+//   );
+// }
+
 getProduct(id: number | string): Observable<Product> {
+  const cached = this.readStorage();
+  if (cached && cached.length > 0) {
+    const found = cached.find((p) => String(p.id) === String(id));
+    if (found) {
+      return of(found);
+    }
+  }
+
   return this.http.get<Product>(`${this.apiUrl}/${id}`).pipe(
     catchError(() =>
       this.http.get<Product[]>(this.mockUrl).pipe(
@@ -89,6 +108,8 @@ getProduct(id: number | string): Observable<Product> {
     )
   );
 }
+
+
 
   // addProduct(product: Product): Observable<Product> {
   //   return this.http.post<Product>(this.apiUrl, product);
